@@ -1,0 +1,96 @@
+# Travel Agent Application Configuration
+# Agent definitions and behaviors
+
+version: "1.0"
+
+supervisor:
+  name: "Supervisor"
+  description: "Coordinates all travel agents and manages the planning workflow"
+  model: "gpt-4-turbo-preview"
+  temperature: 0.7
+  max_iterations: 15
+  
+agents:
+  planner:
+    name: "Planner"
+    description: "Creates comprehensive trip plans and itineraries"
+    temperature: 0.7
+    capabilities:
+      - "Understand travel requirements"
+      - "Create itineraries"
+      - "Suggest destinations"
+      - "Provide travel tips"
+  
+  flight:
+    name: "FlightAgent"
+    description: "Searches for flights and compares options"
+    temperature: 0.3
+    capabilities:
+      - "Search flights"
+      - "Compare prices"
+      - "Find connections"
+      - "Check availability"
+  
+  hotel:
+    name: "HotelAgent"
+    description: "Searches for accommodations and provides recommendations"
+    temperature: 0.5
+    capabilities:
+      - "Search hotels"
+      - "Compare amenities"
+      - "Match preferences"
+      - "Recommend neighborhoods"
+  
+  activity:
+    name: "ActivityAgent"
+    description: "Discovers tours, experiences, and local activities"
+    temperature: 0.7
+    capabilities:
+      - "Search activities"
+      - "Find local experiences"
+      - "Match interests"
+      - "Suggest attractions"
+  
+  budget:
+    name: "BudgetAgent"
+    description: "Optimizes travel packages within budget constraints"
+    temperature: 0.3
+    capabilities:
+      - "Calculate costs"
+      - "Optimize budget"
+      - "Find savings"
+      - "Compare value"
+  
+  booking:
+    name: "BookingAgent"
+    description: "Handles reservations and booking management"
+    temperature: 0.2
+    capabilities:
+      - "Check availability"
+      - "Make reservations"
+      - "Manage bookings"
+      - "Handle cancellations"
+
+# Default conversation parameters
+conversation:
+  max_history: 50
+  context_window: 10
+  session_timeout_minutes: 60
+
+# Recommendation settings
+recommendations:
+  destination_types:
+    - romantic
+    - adventure
+    - beach
+    - cultural
+    - family
+    - luxury
+    - budget
+  
+  default_interests:
+    - sightseeing
+    - food
+    - culture
+    - nature
+    - shopping
